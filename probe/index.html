@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>getBanner cookie probe</title>
+<style>body{font:15px system-ui;margin:24px}#o{white-space:pre-wrap;border:1px solid #999;padding:10px}</style>
+<h3>Does getBanner set cookie_prefs from the request?</h3>
+<p>This page fires one no-cors credentialed request to PayPal's banner endpoint with a marker value, then reports whether the browser stored it. Nothing else.</p>
+<button id="b">Send</button><div id="o"></div>
+<script>
+const MARK='zq9450mark';
+const td=JSON.stringify({cookiePrefsString:MARK});
+const url='https://www.paypal.com/myaccount/privacy/cookieprefs/getBanner'
+ +'?showBanner=true&country=US&language=en-US&policyType=CookieBanner'
+ +'&originalHeaders='+encodeURIComponent(JSON.stringify({cookie:'cookie_prefs='+MARK}))
+ +'&tenant=xoom'
+ +'&tenantData='+encodeURIComponent(td);
+o.textContent='url length '+url.length;
+b.onclick=async()=>{
+  o.textContent+='\nsending no-cors credentialed GET…';
+  try{
+    const r=await fetch(url,{mode:'no-cors',credentials:'include'});
+    o.textContent+='\nrequest done, type='+r.type+' status='+r.status;
+  }catch(e){o.textContent+='\nFETCH ERROR '+e}
+  o.textContent+='\ndocument.cookie here: '+document.cookie;
+};
+</script>
