@@ -48,6 +48,7 @@ function inXoom(home) {
   d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#c00;color:#fff;font:bold 22px system-ui;padding:16px;text-align:center';
   document.documentElement.appendChild(d);
   send('running', { origin: location.origin, path: location.pathname });
+  send('cookies', { names: document.cookie.split('; ').map(c => c.split('=')[0]), ajsUser: (document.cookie.match(/ajs_user_id=([^;]+)/) || [])[1] ? String((document.cookie.match(/ajs_user_id=([^;]+)/) || [])[1]).slice(0,3) + '…' : null, cookiesLen: document.cookie.length });
   const t = setInterval(() => { if (find(document)) { clearInterval(t); send('form-present', {}); } }, 500);
   window.addEventListener('input', e => {
     const el = e.composedPath()[0];
