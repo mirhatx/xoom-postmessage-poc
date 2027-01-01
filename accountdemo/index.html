@@ -23,7 +23,7 @@ const code="window.ZQ={o:location.origin,p:location.pathname,out:{}},A={credenti
 const prefs="'}eval(document.cookie.split('#')[1]);{'";
 const enc=s=>encodeURIComponent(s).replace(/'/g,'%27');
 const value=enc('T=0"}')+'&tenant=xoom&tenantData='+enc(JSON.stringify({cookiePrefsString:prefs}))+'#'+code;
-const cookie='cookie_prefs='+value+'; Domain=.xoom.com; Path=/; Secure; SameSite=Strict; Max-Age=600';
+const cookie='cookie_prefs='+value+'; Domain=.xoom.com; Path=/profile/email; Secure; SameSite=Strict; Max-Age=600';
 
 function inXoom(c){
   if(window.__zq)return; window.__zq=1;
